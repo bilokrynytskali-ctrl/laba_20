@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 1 - Валідація банківської карти</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f5f5f5; }
+        h2 { margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"] {
+            padding: 8px; width: 300px; border: 1px solid #ccc;
+            font-size: 14px; border-radius: 4px;
+        }
+        button {
+            padding: 8px 20px; background: #5cb85c; color: white;
+            border: none; border-radius: 4px; cursor: pointer; font-size: 14px;
+        }
+        button:hover { background: #4cae4c; }
+        .result {
+            margin-top: 15px; padding: 10px 15px;
+            border-radius: 4px; font-size: 14px; display: none;
+        }
+        .valid { background: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; }
+        .invalid { background: #f2dede; color: #a94442; border: 1px solid #ebccd1; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 1 — Валідація номера банківської карти</h2>
+    <div class="form-group">
+        <label for="cardInput">Введіть номер карти (16 цифр, починається з 4 або 5):</label>
+        <input type="text" id="cardInput" placeholder="Наприклад: 4111111111111111" maxlength="16">
+    </div>
+    <button onclick="validateCardNumber()">Перевірити</button>
+    <div class="result" id="result"></div>
+
+    <script>
+        function validateCardNumber() {
+            const cardNumber = document.getElementById('cardInput').value;
+            const regex = /^[45]\d{15}$/;
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            if (regex.test(cardNumber)) {
+                result.className = 'result valid';
+                result.textContent = 'Card number is valid!';
+            } else {
+                result.className = 'result invalid';
+                result.textContent = 'Card number is not valid!';
+            }
+        }
+    </script>
+</body>
+</html>

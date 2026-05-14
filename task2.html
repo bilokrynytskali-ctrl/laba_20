@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 2 - Валідація email</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f5f5f5; }
+        h2 { margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"] {
+            padding: 8px; width: 300px; border: 1px solid #ccc;
+            font-size: 14px; border-radius: 4px;
+        }
+        button {
+            padding: 8px 20px; background: #5cb85c; color: white;
+            border: none; border-radius: 4px; cursor: pointer; font-size: 14px;
+        }
+        button:hover { background: #4cae4c; }
+        .result {
+            margin-top: 15px; padding: 10px 15px;
+            border-radius: 4px; font-size: 14px; display: none;
+        }
+        .valid { background: #dff0d8; color: #3c763d; border: 1px solid #d6e9c6; }
+        .invalid { background: #f2dede; color: #a94442; border: 1px solid #ebccd1; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 2 — Валідація email</h2>
+    <div class="form-group">
+        <label for="emailInput">Введіть email адресу:</label>
+        <input type="text" id="emailInput" placeholder="Наприклад: my_mail@gmail.com">
+    </div>
+    <button onclick="checkEmail()">Перевірити</button>
+    <div class="result" id="result"></div>
+
+    <script>
+        function checkEmail() {
+            const email = document.getElementById('emailInput').value;
+            const regex = /^[A-Za-z0-9][A-Za-z0-9_]*(?:-[A-Za-z0-9_]+)*@[A-Za-z0-9]+\.[A-Za-z]{2,}$/;
+            const result = document.getElementById('result');
+            result.style.display = 'block';
+            if (regex.test(email)) {
+                result.className = 'result valid';
+                result.textContent = 'Email is correct!';
+            } else {
+                result.className = 'result invalid';
+                result.textContent = 'Email is not correct!';
+            }
+        }
+    </script>
+</body>
+</html>
